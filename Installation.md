@@ -27,11 +27,11 @@ Ensure you have the following working dependencies running on your machine:
 
 2. Open a command line/terminal in the directory where you downloaded LandscapeSim.
 
-2. Install the code dependencies. Within the top-level directory (i.e. the same directory that contains `manage.py`), type `pip install -r requirements.txt` into your console and hit enter.
+3. Install the code dependencies. Within the top-level directory (i.e. the same directory that contains `manage.py`), run `pip install -r requirements.txt`.
     * **NOTE**: LandscapeSim uses many geospatial libraries, the most notable of which are `rasterio` and `fiona`. On Windows, `pip` will not install these dependencies. You can install these dependencies by downloading a wheel from the [unofficial python wheels](www.lfd.uci.edu/~gohlke/pythonlibs/) for `rasterio` and `fiona`.
     * It is *highly* recommend to use a Python virtual environment to prevent library versioning conflicts.
 
-3. Create a `custom.py` file within the `landscapesim_project/settings` directory. Within this file, set the following Django settings variables:
+4. Create a `custom.py` file within the `landscapesim_project/settings` directory. Within this file, set the following Django settings variables:
     * `STSIM_EXE_PATH`: The path to the SyncroSim executable, `SyncroSim.Console.exe`.
         * On Windows, this is typically located within `C:/Program Files/SyncroSim/1/`.
         * On Linux, this is located within the directory where you unpacked SyncroSim.
@@ -41,13 +41,13 @@ Ensure you have the following working dependencies running on your machine:
     * `NC_SERVICE_DATA_ROOT`: The path to where `ncdjango`, a web-mapping server component for LandscapeSim, will create netCDF files from which to serve web map services from.
     * `NC_TEMPORARY_FILE_LOCATION`: The path where `ncdjango` will create temporary files.
 
-4. Create the PostgreSQL + PostGIS database.
+5. Create the PostgreSQL + PostGIS database.
     * If running on Windows:
         * Install [pgAdmin](https://www.pgadmin.org/). It will greatly simplify things. After installing pgAdmin, you can create a database user (e.x. named `landscapesim-user`) and a database (e.x. named `landscapesim`).
     * If running on Linux:
-        * You can create a PostgreSQL database with PostGIS extensions, substituting the database username and actual database name for names of your choosing (E.x. `landscapesim-user` for the username, `landscapesim` for the name of the actual database)
+        * You can create a PostgreSQL database with PostGIS extensions by [following this tutorial here](http://www.gis-blog.com/how-to-install-postgis-2-3-on-ubuntu-16-04-lts/), substituting the database username and actual database name for names of your choosing (E.x. `landscapesim-user` for the username, `landscapesim` for the name of the actual database)
 
-4. Create a `config.json` file within top-level directory. You will need to supply the following fields:
+6. Create a `config.json` file within top-level directory. You will need to supply the following fields:
     * `amqp_username`: The username of the RabbitMQ user. The default is `guest`, and is usually sufficient for the majority of circumstances.
     * `amqp_password`: The password for the RabbitMQ user. The default is `guest`.
     * `django_secret_key`: The Django [secret key](https://docs.djangoproject.com/en/dev/ref/settings/#secret-key), for cryptographic signing. You can [create one here](https://www.miniwebtool.com/django-secret-key-generator/).
@@ -57,7 +57,15 @@ Ensure you have the following working dependencies running on your machine:
     * `db_host`: The IP address of the database that is hosting the database. Usually we are running locally, so `127.0.0.1` is usually sufficient, though a database server would also be used.
     * `WKHTMLTOPDF_BIN`: The path to where the `wkhtmltopdf` executable is located.
 
+7. Create the database tables and migrations. In the top-level directory:
+    * Run `python manage.py makemigrations`. This performs any migrations that will need to be applied to the database.
+    * Run `python manage.py migrate`. This will migrate and/or create all the LandscapeSim tables and perform any necessary migrations.
 
-
-4. Test your installation by running `python manage.py runserver` from within the top-level directory of where you downloaded LandscapeSim.
+8. Test your installation by running `python manage.py runserver` from within the top-level directory of where you downloaded LandscapeSim.
+    * A successful installation should show the following text:
+```
+Django version 1.11.7, using settings 'landscapesim_project.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+```
 
