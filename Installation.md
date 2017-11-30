@@ -32,24 +32,31 @@ Ensure you have the following working dependencies running on your machine:
     * It is *highly* recommend to use a Python virtual environment to prevent library versioning conflicts.
 
 3. Create a `custom.py` file within the `landscapesim_project/settings` directory. Within this file, set the following Django settings variables:
-    * `STSIM_EXE_PATH` - The path to the SyncroSim executable, `SyncroSim.Console.exe`.
+    * `STSIM_EXE_PATH`: The path to the SyncroSim executable, `SyncroSim.Console.exe`.
         * On Windows, this is typically located within `C:/Program Files/SyncroSim/1/`.
         * On Linux, this is located within the directory where you unpacked SyncroSim.
-    * `STSIM_LIBRARY_DIRECTORY` - The path to where you will create/move SyncroSim library files (with extension `.ssim`). This is where LandscapeSim will look for information when importing, configuring and running models.
-    * `STSIM_MULTIPLIER_DIR` - The path to where LandscapeSim will create spatial transition multipliers that are created in the browser application.
-    * `DATASET_DOWNLOAD_DIR` - The path to where data downloads will be created and served from.
-    * `NC_SERVICE_DATA_ROOT` - The path to where `ncdjango`, a web-mapping server component for LandscapeSim, will create netCDF files from which to serve web map services from.
-    * `NC_TEMPORARY_FILE_LOCATION` - The path where `ncdjango` will create temporary files.
+    * `STSIM_LIBRARY_DIRECTORY`: The path to where you will create/move SyncroSim library files (with extension `.ssim`). This is where LandscapeSim will look for information when importing, configuring and running models.
+    * `STSIM_MULTIPLIER_DIR`: The path to where LandscapeSim will create spatial transition multipliers that are created in the browser application.
+    * `DATASET_DOWNLOAD_DIR`: The path to where data downloads will be created and served from.
+    * `NC_SERVICE_DATA_ROOT`: The path to where `ncdjango`, a web-mapping server component for LandscapeSim, will create netCDF files from which to serve web map services from.
+    * `NC_TEMPORARY_FILE_LOCATION`: The path where `ncdjango` will create temporary files.
+
+4. Create the PostgreSQL + PostGIS database.
+    * If running on Windows:
+        * Install [pgAdmin](https://www.pgadmin.org/). It will greatly simplify things. After installing pgAdmin, you can create a database user (e.x. named `landscapesim-user`) and a database (e.x. named `landscapesim`).
+    * If running on Linux:
+        * You can create a PostgreSQL database with PostGIS extensions, substituting the database username and actual database name for names of your choosing (E.x. `landscapesim-user` for the username, `landscapesim` for the name of the actual database)
+
 4. Create a `config.json` file within top-level directory. You will need to supply the following fields:
     * `amqp_username`: The username of the RabbitMQ user. The default is `guest`, and is usually sufficient for the majority of circumstances.
     * `amqp_password`: The password for the RabbitMQ user. The default is `guest`.
     * `django_secret_key`: The Django [secret key](https://docs.djangoproject.com/en/dev/ref/settings/#secret-key), for cryptographic signing. You can [create one here](https://www.miniwebtool.com/django-secret-key-generator/).
-  	"db_name": "landscapesim-landfire",
-  	"db_user": "landscapesim",
-  	"db_password": "mypassword",
-	"db_host": "127.0.0.1",
-	"WKHTMLTOPDF_BIN": "C:\\Program Files\\wkhtmltopdf\\bin\\wkhtmltopdf.exe"
-4. Create the PostgreSQL database:
+    * `db_name`: The name of the PostgreSQL database name.
+    * `db_user`: The name of the PostgreSQL database user. This is the user that was created when you created the PostgreSQL database we will use.
+    * `db_password`: The password to the PostgreSQL database specified in `db_name`.
+    * `db_host`: The IP address of the database that is hosting the database. Usually we are running locally, so `127.0.0.1` is usually sufficient, though a database server would also be used.
+    * `WKHTMLTOPDF_BIN`: The path to where the `wkhtmltopdf` executable is located.
+
 
 
 4. Test your installation by running `python manage.py runserver` from within the top-level directory of where you downloaded LandscapeSim.
