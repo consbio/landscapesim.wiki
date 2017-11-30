@@ -12,7 +12,12 @@ To perform model runs while also having the ability to serve map services, Lands
 This API also has various reporting capabilities. One of these is the ability to create a PDF report. LandscapeSim utilizes [wkhtmltopdf](https://wkhtmltopdf.org/) to generate PDFs. This feature is optional to install, though fortunately it is quite easy to install.
 
 ## Before installing LandscapeSim on your system
-Ensure you have the following working dependencies running on your machine:
+
+**System requirements:**
+* 64-bit Python => 3.5.
+* At least 8GB RAM, for geoprocessing.
+
+**Ensure you have the following working dependencies running on your machine:**
 1. Working installation of [PostgreSQL](https://www.postgresql.org/download/) w/ the [PostGIS](http://postgis.net/install/) spatial extensions installed, for serving map services.
 2. Working installation of [Erlang](http://www.erlang.org/downloads) and [RabbitMQ](http://www.rabbitmq.com/#getstarted) for enabling modelling runs to be executed from the web application.
 3. If you have not already installed SyncroSim, you will need to obtain a version of SyncroSim that is compatible with LandscapeSim and install it on your machine.
