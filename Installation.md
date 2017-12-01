@@ -24,7 +24,7 @@ This API also has various reporting capabilities. One of these is the ability to
     * The currently compatible version is `1.0.24`.
         * Updating LandscapeSim to be current with the latest version of SyncroSim is an [active issue](https://github.com/consbio/landscapesim/issues/1).
     * The [Windows version](https://www.dropbox.com/s/11r4qyz7jo4nyb2/syncrosim-windows-1-0-24-x64.zip?dl=0) can be installed using the packaged installer that comes with SyncroSim.
-    * The [Linux version](https://www.dropbox.com/s/fj0ldk7sx7ivwed/syncrosim-linux-1-0-24-x64.zip?dl=0) and simply be unpacked into an empty directory.
+    * The [Linux version](https://www.dropbox.com/s/fj0ldk7sx7ivwed/syncrosim-linux-1-0-24-x64.zip?dl=0) can simply be unpacked into an empty directory.
 4. To enable PDF report generation, you will need to install `wkhtmltopdf`
 
 # Install Instructions
