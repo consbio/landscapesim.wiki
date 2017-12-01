@@ -11,7 +11,7 @@ One a Library is registered with LandscapeSim, data syncronization from SyncroSi
 # Customizing Imports
 The easiest way to customize a SyncroSim library import is by entering as much information as possible within the library using SyncroSim itself. However, this is not always possible.
 
-To customize how imports are performed at a library level, developers can extend the `landscapesim.contrib` module. This allows developers with customized information to extend LandscapeSim such that descriptive information can be represented correctly. See the [LANDFIRE](blah.com) case study for an example of how to do this.
+To customize how imports are performed at a library level, developers can extend the `landscapesim.contrib` module. This allows developers with customized information to extend LandscapeSim such that descriptive information can be represented correctly. See the [LANDFIRE](https://github.com/consbio/landscapesim/wiki/Configuring-LandscapeSim-Import-Processes#case-study-landfire) case study for an example of how to do this.
 
 ## Case Study: LANDFIRE
 This library was created with a significant amount of external metadata that could be incorporated into the model database directly, and the spatial distribution for each model was not easily configurable from within SyncroSim. To solve this problem, we created a module within LandscapeSim to handle the import library import.
