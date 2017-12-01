@@ -34,3 +34,13 @@ An example command looks like the following:
                 └───Spatial
 
     ```
+
+## [`add_region`](https://github.com/consbio/landscapesim/blob/master/landscapesim/management/commands/add_region.py)
+This commands allows users to import vector/polygon data used to delineate a region or set of region reporting units (e.x. HUC 8 watersheds). The polygon data can be in any format that `fiona` can read as vector data (see acceptable [`fiona` data formats](https://toblerity.org/fiona/manual.html#data-model)). The polygon data can then be used either in a web application for showing zones or regions in a map, or for calculating the initial conditions for a large scale raster dataset that would be too large to run spatially explicit within a reasonable time frame (see `calculate_initial_conditions`).
+
+An example command looks as follows:
+```
+(landsim-env) C:\Users\taylor.mutch\Documents\landscapesim>python manage.py add_region Watersheds huc8.json
+```
+* The first parameter is the name you want to identify with the region within LandscapeSim.
+* The second parameter is the name of the vector data file located within the `regions` directory. This directory should be located at `<top-level-directory>/materials/regions`.
