@@ -1,0 +1,1 @@
+Various ST-Sim models have different ways of specifying names for models. LandscapeSim has the ability to allow users to customize how descriptive information is imported into the API.
