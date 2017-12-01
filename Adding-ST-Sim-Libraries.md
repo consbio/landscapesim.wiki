@@ -2,7 +2,7 @@
 LandscapeSim has a few utilities for allowing new ST-Sim libraries, created using [SyncroSim](http://syncrosim.com), to be imported into the tool. These utilities are written using [Django's management commands](https://docs.djangoproject.com/en/1.11/howto/custom-management-commands/), which allows for simple utility scripts to be created for running new tasks and manipulating data creation/manipulation from Python.
 
 The main utilities available are as follows:
-## `add_library`
+## [`add_library`](https://github.com/consbio/landscapesim/blob/master/landscapesim/management/commands/add_library.py)
 This is the main utility command for importing a ST-Sim library/database into LandscapeSim. It combs through the majority of the database and captures a snapshot of the library configuration, allowing it to be both served up to other applications as a REST endpoint, as well as provide a way to create other scenarios with similar combinations and configurations, while maintaining the original structure of the database file.
 
 An example command looks like the following:
