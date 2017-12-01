@@ -4,6 +4,6 @@ Here is the main documentation for installing, modifying, and deploying the Land
 
 * [Installation](https://github.com/consbio/landscapesim/wiki/installation)
 * [Adding ST-Sim Libraries](https://github.com/consbio/landscapesim/wiki/Adding-ST-Sim-Libraries)
-* [Configuring LandscapeSim imports](example.com)
+* [Configuring LandscapeSim Import Processes](https://github.com/consbio/landscapesim/wiki/Configuring-LandscapeSim-Import-Processes)
 * [Building applications against LandscapeSim](example.com)
 
