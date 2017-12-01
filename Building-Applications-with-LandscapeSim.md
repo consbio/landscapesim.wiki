@@ -1,0 +1,2 @@
+# API Essentials
+LandscapeSim utilizes a browsable API, powered by [Django REST Framework](django-rest-framework.org) that allows developers to easily connect and build applications utilizing State & Transition Simulation models.
