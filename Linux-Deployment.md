@@ -1,6 +1,3 @@
-
-
-
 # Installation
 This is a full guide for setting up an AWS Ubuntu instance with LandscapeSim.
 1. **Launch an Ubuntu 16.04 AMI with the AWS EC2 Console:**
@@ -80,53 +77,75 @@ This is a full guide for setting up an AWS Ubuntu instance with LandscapeSim.
     * Download the currently supported version - [syncrosim-linux-1-0-24-x64.zip](https://s3-us-west-2.amazonaws.com/landscapesim/syncrosim-linux-1-0-24-x64.zip)
     * Unzip it into the current user's directory (e.x. `/home/ubuntu/syncrosim/`).
     * **Remember the full path to the SyncroSim executable**. It will be included in the top-level directory of where you unpack the zipped file, and is named `SyncroSim.Console.exe`.
-8. **Install Python components:**
+8. **Install LandscapeSim dependencies:**
+    * Install GDAL and pyproj bindings: `sudo apt-get install python3-gdal, python3-pyproj`.
+    * Create a virtual environment in the user's home directory
+    ```
+    # Go to user's home directory
+    cd ~
 
-    * 
+    # Create the virtual environment
+    python3 -m venv
 
+    # Enter the new directory
+    cd venv
+    ```
+    * Edit `~/venv/pyvenv.cfg` such that `include-system-site-packages = true`.
+    * Now install the underlying geospatial libraries we will need:
+    ```
+    apt-get update && apt-get -yq install libhdf5-dev libnetcdf-dev libyaml-dev cython3
+    ```
+9. **Activate the python virtual environment**:
+    ```
+    source ~/venv/bin/activate
+    ```
+9. **Now install LandscapeSim**:
+    * Download the source code and install all dependencies.
+    ```
+    # Go to the home directory
+    cd ~
+    
+    # Install landscapesim at /home/<user>/landscapesim (i.e. ~/landscapesim)
+    git clone https://github.com/consbio/landscapesim.git
 
+    # Enter the new directory
+    cd landscapesim
 
-4.   lthe EC2 instance via AWS Console (cm4.large should do for now), following this if need be.
-Minimum requirements:
-2 CPU
-8 GB RAM (4 GB for testing)
-25 GB SSD storage
-100GB Block Storage (added in 100GB Blocks)
-Install PostgreSQL and PostGIS on the server (or rather, upgrade the existing psql to 9.6, may need to ‘purge’ the 9.5 instance)
-http://www.gis-blog.com/how-to-install-postgis-2-3-on-ubuntu-16-04-lts/
-Install erlang
-https://www.erlang.org/downloads
-sudo apt-get install erlang
-Install RabbitMQ (i.e. the message broker)
-https://www.rabbitmq.com/install-debian.html
-echo 'deb http://www.rabbitmq.com/debian/ testing main' | sudo tee /etc/apt/sources.list.d/rabbitmq.list
-wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | sudo apt-key add -
-sudo apt-get update
-sudo apt-get install rabbitmq-server
-Server starts automatically
-Erlang install may not be necessary, but it’s probably fine to do it beforehand
-Install Mono (see instructions below for handling that install)
-http://www.mono-project.com/download/#download-lin
-Use the `mono-devel` and `mono-complete` to install all assemblies.
-Unpack the binary distribution ofl SyncroSim from the binary distribution we currently have available, installing into /home/ubuntu/stsim/syncrosim
-Distro - https://www.dropbox.com/s/fj0ldk7sx7ivwed/syncrosim-linux-1-0-24-x64.zip?dl=0
-Create a Python 3.5 virtual environment, and clone the assets for landscapesim - https://github.com/consbio/landscapesim/
-Create the virtual environment at /home/ubuntu/venv
-Clone https://github.com/consbio/landscapesim/ into /home/ubuntu/landscapesim
-‘Rasterio’ will likely be one of the most difficult to install properly, so let’s get this right
-In the virtual environment, since we’re probably only going to host this one app on this server, it is likely okay to use system python3 packages (i.e. sudo apt-get install python3-gdal, python3-pyproj), so that we can get things rolling along easier
-In the `pyvenv.cfg`, set include-system-site-packages = true
-See this dockerfile for some help in installing the complex geospatial stuff (except for gdal, just install python3-gdal)
-We have to make a ‘slight’ change to how the filenames are ordered
-Go to the clover site package
-After line 87, add `filenames.sort()` and save the file.
-An issue has been submitted to attempt to address this - https://github.com/consbio/clover/issues/50
-Setup nginx with gunicorn reverse proxy
-https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-16-04
-Skip to Create a Gunicorn systemd Service File
-Add the celery systemd configuration and reload the daemon:
-http://docs.celeryproject.org/en/latest/userguide/daemonizing.html#usage-systemd
-Consider using supervisor in a future deployment.
+    # Install the Python dependencies
+    pip install -r requirements.txt
+    ```
+10. Create a `custom.py` file within the `landscapesim_project/settings` directory. Within this file, set the following Django settings variables:
+    * `STSIM_EXE_PATH`: The path to the SyncroSim executable, `SyncroSim.Console.exe`.
+        * On Windows, this is typically located within `C:/Program Files/SyncroSim/1/`.
+        * On Linux, this is located within the directory where you unpacked SyncroSim.
+    * `STSIM_LIBRARY_DIRECTORY`: The path to where you will create/move SyncroSim library files (with extension `.ssim`). This is where LandscapeSim will look for information when importing, configuring and running models.
+    * `STSIM_MULTIPLIER_DIR`: The path to where LandscapeSim will create spatial transition multipliers that are created in the browser application.
+    * `DATASET_DOWNLOAD_DIR`: The path to where data downloads will be created and served from.
+    * `NC_SERVICE_DATA_ROOT`: The path to where `ncdjango`, a web-mapping server component for LandscapeSim, will create netCDF files from which to serve web map services from.
+    * `NC_TEMPORARY_FILE_LOCATION`: The path where `ncdjango` will create temporary files.
+11. Create a `config.json` file in the top directory. You will need to supply the following fields:
+    * `amqp_username`: The username of the RabbitMQ user. The default is guest, and is usually sufficient for the majority of circumstances.
+    * `amqp_password`: The password for the RabbitMQ user. The default is guest.
+    * `django_secret_key`: The Django secret key, for cryptographic signing. You can create one here.
+    * `db_name`: The name of the PostgreSQL database name.
+    * `db_user`: The name of the PostgreSQL database user. This is the user that was created when you created the PostgreSQL database we will use.
+    * `db_password`: The password to the PostgreSQL database specified in db_name.
+    * `db_host`: The IP address of the database that is hosting the database. Usually we are running locally, so 127.0.0.1 is usually sufficient, though a database server would also be used.
+    * `WKHTMLTOPDF_BIN`: The path to where the wkhtmltopdf executable is located.
+12. Create the database tables and migrations. In the top-level directory:
+    * Run `python manage.py makemigrations`. This performs any migrations that will need to be applied to the database.
+    * Run `python manage.py migrate`. This will migrate and/or create all the LandscapeSim tables and perform any necessary migrations.
+
+13. Test your installation by running `python manage.py runserver` from within the top-level directory of where you downloaded LandscapeSim.
+    * A successful installation should show the following text:
+    ```
+    Django version 1.11.7, using settings 'landscapesim_project.settings'
+    Starting development server at http://127.0.0.1:8000/
+    Quit the server with CTRL-BREAK.
+    ```
+
+    
+   
 Define the EnvironmentFile at  /home/ubuntu/celery
 
 CELERY_NODE="w1"
