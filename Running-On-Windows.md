@@ -19,7 +19,7 @@ INSTALLED_APPS = (
 )
 ```
 # Django, `ncdjango`, and netCDF threading issues
-The `netCDF4` library is a fantastic library for working with NetCDF data, and is a core dependency for the `ncdjango` map server, which LandscapeSim utilizes. However, due to `netCDF4` accesses data on disk, it does not handle reading from disk from multiple threads; further, Django runs in a multi-threaded environment (by default) for handling multiple server requests. This combination causes major headaches when trying to use `ncdjango` from a Windows server.
+The `netCDF4` library is a fantastic library for working with NetCDF data, and is a core dependency for the `ncdjango` map server, which LandscapeSim utilizes. However, due to how `netCDF4` accesses data on disk, it does not handle reading data from disk within multiple threads; further, Django runs in a multi-threaded environment (by default) for handling multiple server requests. This combination causes major headaches when trying to use `ncdjango` from a Windows installation.
 
 Fortunately, there is a simple solution - run Django in a single thread!
 
