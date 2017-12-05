@@ -40,23 +40,25 @@ To import the LANDFIRE model database into LandscapeSim, we supply the following
     ```
     # The base ProjectImporter class
     from landscapesim.importers import ProjectImporter
+
     # The STRATUM import configuration
     from landscapesim.importers.project import STRATUM
     ```
     * Create mappings between different metadata CSV files
     ```
     # Data file paths
-    LANDFIRE_DIR = os.path.join(settings.BASE_DIR, 'materials', 'landfire')
-    BPS_TIF = os.path.join(LANDFIRE_DIR, 'LANDFIRE_130BPS.tif')
-    SCLASS_TIF = os.path.join(LANDFIRE_DIR, 'LANDFIRE_130SCLASS.tif')
-    BPS_FILE = os.path.join(LANDFIRE_DIR, 'US_130_BPS.csv')
-    SCLASS_FILE = os.path.join(LANDFIRE_DIR, 'US_130_SCLASS.csv')
-    BPS_SC_FILE = os.path.join(LANDFIRE_DIR, 'LANDFIRE_BPS_SCLASS_mapping.csv')
+    LANDFIRE_DIR   = os.path.join(settings.BASE_DIR, 'materials', 'landfire')
+    BPS_TIF        = os.path.join(LANDFIRE_DIR, 'LANDFIRE_130BPS.tif')
+    SCLASS_TIF     = os.path.join(LANDFIRE_DIR, 'LANDFIRE_130SCLASS.tif')
+    BPS_FILE       = os.path.join(LANDFIRE_DIR, 'US_130_BPS.csv')
+    SCLASS_FILE    = os.path.join(LANDFIRE_DIR, 'US_130_SCLASS.csv')
+    BPS_SC_FILE    = os.path.join(LANDFIRE_DIR, 'LANDFIRE_BPS_SCLASS_mapping.csv')
     SCLASS_ID_FILE = os.path.join(LANDFIRE_DIR, 'LANDFIRE_STSIM_SCLASS_ID_mapping.csv')
 
     # A small utility function for creating a mapping between two columns in a metadata (CSV) file.
     def create_mapping(path, src, dest, key_type=None) -> dict:
         """ Create a dictionary between two attributes within a CSV file. """
+        
         if key_type is None:
             key_type = int
 
@@ -130,7 +132,7 @@ To import the LANDFIRE model database into LandscapeSim, we supply the following
     PROJECT_IMPORTER_CLASS = LandfireProjectImporter
     ```
 
-* `get_initial_conditions`: A function that takes two arguments and returns a list of data used to generate many rows of initial conditions, created using the `landscapesim.models.InitialConditionsNonSpatialDistribution` class. Each of the function arguments are derived from Django's [Model API](https://docs.djangoproject.com/en/1.11/topics/db/models/):
+* `get_initial_conditions`: A function that takes two arguments and returns a list of data used to generate many rows of initial conditions, created using the `landscapesim.models.InitialConditionsNonSpatialDistribution` class. Each of the function arguments are derived from [Django's Model API](https://docs.djangoproject.com/en/1.11/topics/db/models/):
     * `scenario`: A `landscapesim.models.Scenario` object. This object contains all the information regarding a Scenario, with foreign key relationships to it's corresponding Project. This also allows LandscapeSim to associate how stratum and state classes should be connected in the database with respect to this Scenario.
     * `reporting_unit`: A `landscapesim.models.ReportingUnit` object. It contains information regarding the vector data stored in the LandscapeSim database, and has a foreign key relationship with the Region it belongs to. The reporting unit is then used as a way to query the `InitialConditionsNonSpatialDistributions` table for the appropriate initial conditions for a given Scenario.
     * Import the necessary data models to do appropriate look-ups against the LandscapeSim database:
