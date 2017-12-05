@@ -44,7 +44,9 @@ An example command looks as follows:
 * `file`: Filename of the vector data file located within the `regions` directory. This directory should be located with a directory located at `<top-level-directory>/materials/regions`.
 
 ## [`calculate_initial_conditions`](https://github.com/consbio/landscapesim/blob/master/landscapesim/management/commands/calculate_initial_conditions.py)
-This advanced command allows users to pre-calculate the initial conditions for a given library scenario by performing a zonal statistics analysis across a large geographic area. Users can specify which scenario in a given SyncroSim library they want to perform the analysis for. **NOTE** Currently, support is only enabled for SyncroSim libraries that have constructed a customized analysis process, defined within a given contributors module. See [Configuring Library Import Processes](example.com) for more information.
+This advanced command allows users to pre-calculate the initial conditions for a given library scenario by performing a zonal statistics analysis across a large geographic area. Users can specify which scenario in a given SyncroSim library they want to perform the analysis for.
+
+**NOTE**: Currently, support is only enabled for SyncroSim libraries that have constructed a customized analysis process, defined within a given contributors module. See [Configuring Library Import Processes](example.com) for more information.
 
 An example command looks as follows:
 
