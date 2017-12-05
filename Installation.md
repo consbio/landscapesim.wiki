@@ -29,7 +29,7 @@ This API also has various reporting capabilities. One of these is the ability to
     * The [Linux version](https://www.dropbox.com/s/fj0ldk7sx7ivwed/syncrosim-linux-1-0-24-x64.zip?dl=0) can simply be unpacked into an empty directory.
 4. To enable PDF report generation, you will need to install `wkhtmltopdf`
 
-# Install Instructions
+# Installation
 1. Clone the repository to the desired location on your machine using `git`.
 
 2. Open a command line/terminal in the directory where you downloaded LandscapeSim.
