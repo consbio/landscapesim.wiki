@@ -1,0 +1,1 @@
+This is a full guide for running LandscapeSim on an AWS Ubuntu instance.
