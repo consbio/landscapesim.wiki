@@ -4,6 +4,7 @@ Here is the main documentation for installing, adding libraries, configuring, an
 
 * [Installation](https://github.com/consbio/landscapesim/wiki/installation)
     * [Running On Windows](https://github.com/consbio/landscapesim/wiki/Running-On-Windows)
+    * [Runnong On Linux](https://github.com/consbio/landscapesim/wiki/Running-On-Linux)
 * [Adding STSim Libraries](https://github.com/consbio/landscapesim/wiki/Adding-STSim-Libraries)
 * [Configuring LandscapeSim Import Processes](https://github.com/consbio/landscapesim/wiki/Configuring-LandscapeSim-Import-Processes)
     * [Case Study: LANDFIRE](https://github.com/consbio/landscapesim/wiki/Configuring-LandscapeSim-Import-Processes#case-study-landfire)
