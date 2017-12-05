@@ -1,15 +1,16 @@
+
+
+
+# Installation
 This is a full guide for setting up an AWS Ubuntu instance with LandscapeSim.
-
-https://s3-us-west-2.amazonaws.com/landscapesim/syncrosim-linux-1-0-24-x64.zip
-
-1. Launch an Ubuntu 16.04 AMI with the AWS EC2 Console:
+1. **Launch an Ubuntu 16.04 AMI with the AWS EC2 Console:**
     * Selecting a compute-optimized instance is preferable, as SyncroSim is a CPU-bound application.
     * Minimum requirements:
         * 8GB Ram
         * 200GB Storage
         * 2 CPUs, though 4 or more is preferred.
-2. Login to the instance with your preferred SSH client (i.e. [PuTTY](http://www.putty.org/) on Windows):
-3. Install PostgreSQL & PostGIS, and create the database user with spatial extensions:
+2. **Login to the instance with your preferred SSH client (i.e. [PuTTY](http://www.putty.org/) on Windows):**
+3. **Install PostgreSQL & PostGIS, and create the database user with spatial extensions:**
     * Download and install PostgreSQL version 9.6
     ```
     sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt xenial-pgdg main"
@@ -52,12 +53,36 @@ https://s3-us-west-2.amazonaws.com/landscapesim/syncrosim-linux-1-0-24-x64.zip
     ```
     sudo -u postgres psql -C "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" landscapesim
     ```
-4. Install Erlang (for running RabbitMQ)
+4. **Install Erlang (for running RabbitMQ):**
     * `sudo apt-get install erlang`
-5. Install RabbitMQ (the message broker)
+5. **Install RabbitMQ (the message broker):**
+    ```
+    echo 'deb http://www.rabbitmq.com/debian/ testing main' | sudo tee /etc/apt/sources.list.d/rabbitmq.list
+    wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | sudo apt-key add -
+    sudo apt-get update
+    sudo apt-get install rabbitmq-server
+    ```
     * An older version typically comes shipped with the AWS Ubuntu AMI, but it's usually best to update it to the latest.
-    * 
+    * The RabbitMQ server starts automatically
+6. **Install [Mono](http://www.mono-project.com/download/#download-lin):**
+    * Add the Mono repository to the system
+    ```
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
+    echo "deb http://download.mono-project.com/repo/ubuntu xenial main" | sudo tee /etc/apt/sources.list.d/mono-official.list
+    sudo apt-get update
+    ```
+    * Now install Mono; It may take a while
+    ```
+    sudo apt-get install mono-devel mono-complete
+    ```
+    * Mono is used to run SyncroSim as if it were running under .NET on Windows. Since we are not on Windows, we must run with this implementation of the .NET framework.
+7. **Download and unpack SyncroSim:**
+    * Download the currently supported version - [syncrosim-linux-1-0-24-x64.zip](https://s3-us-west-2.amazonaws.com/landscapesim/syncrosim-linux-1-0-24-x64.zip)
+    * Unzip it into the current user's directory (e.x. `/home/ubuntu/syncrosim/`).
+    * **Remember the full path to the SyncroSim executable**. It will be included in the top-level directory of where you unpack the zipped file, and is named `SyncroSim.Console.exe`.
+8. **Install Python components:**
 
+    * 
 
 
 
