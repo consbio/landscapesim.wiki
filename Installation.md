@@ -8,7 +8,7 @@ LandscapeSim utilizes a local installation of PostgreSQL + PostGIS for both host
 ### RabbitMQ + Celery
 To perform model runs while also having the ability to serve map services, LandscapeSim employs the use of [Celery](http://www.celeryproject.org/) workers to offload process to other running Python processes. This requires the use of a message broker, such as [RabbitMQ](http://www.rabbitmq.com/), to pass along the information from the main Django process to the model run process that runs SyncroSim.
 
-**NOTE**: Running LandscapeSim on Windows requires an older version of Celery. See [Running On Windows](https://github.com/consbio/landscapesim/wiki/Running-On-Windows) for more details.
+**NOTE**: Running LandscapeSim on Windows requires an older version of Celery. See [Running On Windows](https://github.com/consbio/landscapesim/wiki/Running-On-Windows#celery) for more details.
 
 ### wkhtmltopdf
 This API also has various reporting capabilities. One of these is the ability to create a PDF report. LandscapeSim utilizes [wkhtmltopdf](https://wkhtmltopdf.org/) to generate PDFs. This feature is optional to install, though fortunately it is quite easy to install.
@@ -75,5 +75,5 @@ This API also has various reporting capabilities. One of these is the ability to
     Starting development server at http://127.0.0.1:8000/
     Quit the server with CTRL-BREAK.
     ```
-    * If you are running on windows, you may need to use the additional `--nothreading` command to prevent the server from crashing due to threading errors. See [Running On Windows](https://github.com/consbio/landscapesim/wiki/Running-On-Windows) for details. The full command is `python manage.py runserver --nothreading`.
+    * If you are running on windows, you may need to use the additional `--nothreading` command to prevent the server from crashing due to threading errors. See [Running On Windows](https://github.com/consbio/landscapesim/wiki/Running-On-Windows#django-ncdjango-and-netcdf-threading-issues) for details. The full command is `python manage.py runserver --nothreading`.
 
