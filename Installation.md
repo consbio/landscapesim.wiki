@@ -75,5 +75,4 @@ This API also has various reporting capabilities. One of these is the ability to
     Starting development server at http://127.0.0.1:8000/
     Quit the server with CTRL-BREAK.
     ```
-    * If you are running on windows, you may need to use the additional `--nothreading` command to prevent the server from crashing due to threading errors. See [Running On Windows](https://github.com/consbio/landscapesim/wiki/Running-On-Windows#django-ncdjango-and-netcdf-threading-issues) for details. The full command is `python manage.py runserver --nothreading`.
-
+    * If you are running on windows, you may need to use the additional `--nothreading` command to prevent the server from crashing due to threading errors. See [Running On Windows](https://github.com/consbio/landscapesim/wiki/Running-On-Windows#django-ncdjango-and-netcdf-threading-issues) for details.
